@@ -1,0 +1,6 @@
+{
+  "name": "RentaClara — Simulador Orientativo de la Renta (IRPF)",
+  "description": "Simulador orientativo de la declaración de la renta (IRPF) en España, checklist documental por categorías y generador de resumen imprimible 100 % client-side.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
