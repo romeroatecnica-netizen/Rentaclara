@@ -250,18 +250,6 @@ export const ar: TranslationBundle = {
     chk_comparar_borrador: {title: 'مقارنة نهائية مع Renta WEB', detail: 'راجع كل خانة قبل التأكيد.'},
     chk_modalidad_conjunta: {title: 'مقارنة الإقرار الفردي مقابل المشترك', detail: 'اختر الأنسب للأسرة.'},
   },
-  affiliate: {
-    title: 'أدوات عملية لتنظيم وثائقك الضريبية',
-    subtitle: 'ملفات حفظ، كتب مالية، آلات حاسبة ودفاتر محاسبة.',
-    disclosure: 'إفصاح الشراكة: الروابط أدناه هي روابط تسويق بالعمولة من أمازون (tag=bastelar-21) دون أي تكلفة إضافية عليك.',
-    cta: 'عرض الخيارات على أمازون',
-    items: [
-      {title: 'ملفات وحافظات الوثائق الضريبية', description: 'منظمات مقسمة لحفظ الفواتير والعقود والشهادات.', query: 'carpeta archivador clasificadora documentos facturas'},
-      {title: 'كتب المالية الشخصية والاستثمار', description: 'أدلة عملية حول الصناديق والعقارات والضرائب.', query: 'libros finanzas personales inversion fondos indexados impuestos espana'},
-      {title: 'آلات حاسبة مكتبية', description: 'شاشة كبيرة لمراجعة كشوف الرواتب والضرائب.', query: 'calculadora escritorio oficina pantalla grande'},
-      {title: 'دفاتر المحاسبة وضبط المصاريف', description: 'سجلات لتدوين الإيرادات والمصاريف القابلة للخصم.', query: 'cuaderno contabilidad control gastos ingresos'},
-    ],
-  },
   adLabel: 'إعلان',
   editorial: {
     title: 'دليل عملي لإعداد إقرار الضريبة (IRPF) في إسبانيا',
@@ -533,18 +521,6 @@ export const ary: TranslationBundle = {
     chk_comparar_borrador: {title: 'المقارنة اللخرة مع Renta WEB', detail: 'راجع كل خانة قبل التأكيد.'},
     chk_modalidad_conjunta: {title: 'مقارنة الفردي مع المشترك', detail: 'اختار لي فيها الرباح للعائلة.'},
   },
-  affiliate: {
-    title: 'أدوات عملية باش تنظم وراق الضريبة',
-    subtitle: 'كلاصورات، كتوبا ديال الفلوس، كالكولاتريس ودفاتر الحسابات.',
-    disclosure: 'إشعار الشراكة: هاد الروابط ديال أمازون فيها كود الشراكة (tag=bastelar-21) وبلا زيادة فالثمن عليك.',
-    cta: 'شوف فأمازون',
-    items: [
-      {title: 'كلاصورات وحافظات الوراق', description: 'ملفات مقسمة للفاتورات، العقود والشهادات.', query: 'carpeta archivador clasificadora documentos facturas'},
-      {title: 'كتوبا ديال التمويل والاستثمار', description: 'دلائل على الصناديق، العقار والضرائب فإسبانيا.', query: 'libros finanzas personales inversion fondos indexados impuestos espana'},
-      {title: 'كالكولاتريس ديال المكتب', description: 'شاشة كبيرة باش تراجع الفاتورات والاقتطاعات.', query: 'calculadora escritorio oficina pantalla grande'},
-      {title: 'دفاتر المحاسبة والمصاريف', description: 'باش تقيد المداخل والمصاريف ومواعيد الضرائب.', query: 'cuaderno contabilidad control gastos ingresos'},
-    ],
-  },
   adLabel: 'إشهار',
   editorial: {
     title: 'دليل مبسط باش توجد تصريح لا رينتا (IRPF) فإسبانيا',
@@ -815,18 +791,6 @@ export const zh: TranslationBundle = {
     chk_deducciones_aut: {title: '所在大区专项抵扣凭证', detail: '青年租房、托儿所、教材、节能改造或生育抵扣。'},
     chk_comparar_borrador: {title: '与 Renta WEB 官方草稿逐项对比', detail: '确认前逐项检查常见遗漏。'},
     chk_modalidad_conjunta: {title: '对比单独申报与联合申报结果', detail: '在家庭申报前选择更优方案。'},
-  },
-  affiliate: {
-    title: '整理报税票据的实用办公用品',
-    subtitle: '分类文件夹、个人理财书籍、桌面计算器与记账本参考。',
-    disclosure: '联盟推广声明：以下为亚马逊联盟链接（tag=bastelar-21）。通过链接购买可能会为我们带来少量佣金，但不会增加您的任何费用。',
-    cta: '前往亚马逊查看',
-    items: [
-      {title: '税务文件分类文件夹', description: '带标签分隔页，方便归档发票、房产契约、租约和证明。', query: 'carpeta archivador clasificadora documentos facturas'},
-      {title: '个人理财与投资税务书籍', description: '指数基金、ETF、房产税务与储蓄规划实用指南。', query: 'libros finanzas personales inversion fondos indexados impuestos espana'},
-      {title: '大屏幕桌面计算器', description: '大按键与清晰屏幕，核对工资单、IBI 与代扣税款更轻松。', query: 'calculadora escritorio oficina pantalla grande'},
-      {title: '记账本与收支规划本', description: '记录日常营收、可抵扣费用及季度申报节点。', query: 'cuaderno contabilidad control gastos ingresos'},
-    ],
   },
   adLabel: '广告',
   editorial: {

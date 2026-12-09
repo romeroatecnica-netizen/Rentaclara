@@ -151,7 +151,7 @@ const ES_LEGAL: LegalPagesCopy = {
       },
       {
         heading: '3. Propiedad intelectual y enlaces externos',
-        body: 'El diseño, código fuente de interfaz, textos editoriales y esquema gráfico RentaClaraSvg pertenecen a Bastelar Digital. Los enlaces informativos o de afiliación debidamente identificados (Amazon tag=bastelar-21) conducen a sitios de terceros con sus propias condiciones legales.',
+        body: 'El diseño, código fuente de interfaz, textos editoriales y esquema gráfico RentaClaraSvg pertenecen a Bastelar Digital. Los enlaces informativos externos conducen a sitios de terceros con sus propias condiciones legales.',
       },
     ],
   },
@@ -335,7 +335,7 @@ const EN_LEGAL: LegalPagesCopy = {
       },
       {
         heading: '3. Intellectual Property & External Links',
-        body: 'All original UI code, editorial prose, and RentaClaraSvg graphics belong to Bastelar Digital. Disclosed affiliate links (Amazon tag=bastelar-21) lead to external sites governed by their own terms.',
+        body: 'All original UI code, editorial prose, and RentaClaraSvg graphics belong to Bastelar Digital. External informational links lead to third-party sites governed by their own terms.',
       },
     ],
   },

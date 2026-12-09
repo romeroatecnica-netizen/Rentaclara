@@ -341,40 +341,6 @@ export const es: TranslationBundle = {
       detail: 'En unidades familiares, comprueba cuál resulta más favorable antes de presentar.',
     },
   },
-  affiliate: {
-    title: 'Material práctico para organizar tu documentación fiscal',
-    subtitle:
-      'Selección orientativa para archivar facturas, contratos, justificantes y llevar tus números al día.',
-    disclosure:
-      'Aviso de afiliación: los enlaces siguientes son enlaces de afiliado de Amazon (tag=bastelar-21). Si compras a través de ellos, podemos recibir una pequeña comisión sin coste adicional para ti.',
-    cta: 'Ver opciones en Amazon',
-    items: [
-      {
-        title: 'Carpetas y archivadores fiscales',
-        description:
-          'Organizadores por pestañas para guardar facturas, escrituras, contratos de alquiler y certificados.',
-        query: 'carpeta archivador clasificadora documentos facturas',
-      },
-      {
-        title: 'Libros de finanzas personales e inversión',
-        description:
-          'Guías prácticas sobre fondos indexados, ETFs, fiscalidad inmobiliaria y planificación del ahorro.',
-        query: 'libros finanzas personales inversion fondos indexados impuestos espana',
-      },
-      {
-        title: 'Calculadoras de escritorio',
-        description:
-          'Calculadoras con pantalla amplia y teclas grandes para repasar nóminas, IBI y retenciones.',
-        query: 'calculadora escritorio oficina pantalla grande',
-      },
-      {
-        title: 'Cuadernos de contabilidad y control de gastos',
-        description:
-          'Agendas y libros de registro para anotar ingresos, gastos deducibles y vencimientos trimestrales.',
-        query: 'cuaderno contabilidad control gastos ingresos',
-      },
-    ],
-  },
   adLabel: 'Publicidad',
   editorial: {
     title: 'Guía práctica para preparar la declaración de la Renta (IRPF) en España',
@@ -749,40 +715,6 @@ export const en: TranslationBundle = {
       detail: 'Check which option yields the better outcome for family units.',
     },
   },
-  affiliate: {
-    title: 'Practical supplies to organize your tax paperwork',
-    subtitle:
-      'Helpful folders, finance books, desktop calculators, and accounting notebooks.',
-    disclosure:
-      'Affiliate disclosure: The links below are Amazon affiliate links (tag=bastelar-21). If you purchase through them, we may earn a small commission at no extra cost to you.',
-    cta: 'Browse on Amazon',
-    items: [
-      {
-        title: 'Tax folders & document organizers',
-        description:
-          'Tabbed binders for invoices, property deeds, lease contracts, and certificates.',
-        query: 'carpeta archivador clasificadora documentos facturas',
-      },
-      {
-        title: 'Personal finance & investing books',
-        description:
-          'Guides on index funds, ETFs, real estate taxation, and long-term saving.',
-        query: 'libros finanzas personales inversion fondos indexados impuestos espana',
-      },
-      {
-        title: 'Desktop calculators',
-        description:
-          'Large-display desktop calculators for double-checking payslips, IBI, and withholdings.',
-        query: 'calculadora escritorio oficina pantalla grande',
-      },
-      {
-        title: 'Accounting & expense notebooks',
-        description:
-          'Ledgers and planners to track business income, deductible expenses, and quarterly deadlines.',
-        query: 'cuaderno contabilidad control gastos ingresos',
-      },
-    ],
-  },
   adLabel: 'Advertisement',
   editorial: {
     title: 'Practical guide to preparing the Spanish IRPF tax return',
@@ -1067,18 +999,6 @@ export const fr: TranslationBundle = {
     chk_comparar_borrador: {title: 'Comparaison finale avec Renta WEB', detail: 'Vérifiez chaque ligne avant validation.'},
     chk_modalidad_conjunta: {title: 'Comparaison Individuelle vs. Conjointe', detail: 'Choisissez l’option la plus avantageuse.'},
   },
-  affiliate: {
-    title: 'Matériel pratique pour classer vos documents fiscaux',
-    subtitle: 'Classeurs, guides de finances personnelles, calculatrices et cahiers comptables.',
-    disclosure: 'Mention d’affiliation : les liens ci-dessous sont des liens affiliés Amazon (tag=bastelar-21). Un achat peut générer une petite commission sans surcoût.',
-    cta: 'Voir sur Amazon',
-    items: [
-      {title: 'Chemises et classeurs fiscaux', description: 'Trieurs à onglets pour factures, actes, baux et attestations.', query: 'carpeta archivador clasificadora documentos facturas'},
-      {title: 'Livres de finances et d’investissement', description: 'Guides pratiques sur fonds indiciels, ETF, immobilier et fiscalité.', query: 'libros finanzas personales inversion fondos indexados impuestos espana'},
-      {title: 'Calculatrices de bureau', description: 'Grand écran pour vérifier fiches de paie, IBI et retenues.', query: 'calculadora escritorio oficina pantalla grande'},
-      {title: 'Cahiers de comptabilité', description: 'Registres pour suivre recettes, frais déductibles et échéances.', query: 'cuaderno contabilidad control gastos ingresos'},
-    ],
-  },
   adLabel: 'Publicité',
   editorial: {
     title: 'Guide pratique pour préparer la déclaration de la Renta (IRPF) en Espagne',
@@ -1349,18 +1269,6 @@ export const ro: TranslationBundle = {
     chk_deducciones_aut: {title: 'Justificative deduceri regionale', detail: 'Chirie tineri, creșă, eficiență energetică etc.'},
     chk_comparar_borrador: {title: 'Comparație finală cu Renta WEB', detail: 'Verifică fiecare rubrică înainte de confirmare.'},
     chk_modalidad_conjunta: {title: 'Comparare Individuală vs. Comună', detail: 'Alege varianta mai avantajoasă pentru familie.'},
-  },
-  affiliate: {
-    title: 'Materiale practice pentru organizarea documentelor fiscale',
-    subtitle: 'Dosare, cărți de finanțe personale, calculatoare de birou și agende contabile.',
-    disclosure: 'Notă de afiliere: linkurile de mai jos sunt linkuri afiliate Amazon (tag=bastelar-21). Putem primi un mic comision fără cost suplimentar pentru tine.',
-    cta: 'Vezi pe Amazon',
-    items: [
-      {title: 'Dosare și bibliorafturi fiscale', description: 'Organizatoare cu separatoare pentru facturi, contracte și certificate.', query: 'carpeta archivador clasificadora documentos facturas'},
-      {title: 'Cărți de finanțe și investiții', description: 'Ghiduri practice despre fonduri indexate, ETF-uri și taxe.', query: 'libros finanzas personales inversion fondos indexados impuestos espana'},
-      {title: 'Calculatoare de birou', description: 'Ecran mare pentru verificarea fluturașilor, IBI și reținerilor.', query: 'calculadora escritorio oficina pantalla grande'},
-      {title: 'Caiete de contabilitate', description: 'Agende pentru evidența veniturilor, cheltuielilor și termenelor.', query: 'cuaderno contabilidad control gastos ingresos'},
-    ],
   },
   adLabel: 'Publicitate',
   editorial: {

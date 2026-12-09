@@ -227,13 +227,6 @@ export interface TranslationBundle {
   };
   checklistCategories: Record<ChecklistCategoryId, string>;
   checklistItems: Record<string, {title: string; detail: string}>;
-  affiliate: {
-    title: string;
-    subtitle: string;
-    disclosure: string;
-    cta: string;
-    items: {title: string; description: string; query: string}[];
-  };
   adLabel: string;
   editorial: {
     title: string;

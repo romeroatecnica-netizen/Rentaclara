@@ -1,6 +1,5 @@
 import {ArrowLeft, ArrowRight, Globe} from 'lucide-react';
 import {useEffect, useMemo, useState} from 'react';
-import {AffiliateBlock} from './components/AffiliateBlock';
 import {ConsentBanner} from './components/ConsentBanner';
 import {DocumentChecklist} from './components/DocumentChecklist';
 import {EditorialSeoSection} from './components/EditorialSeoSection';
@@ -1098,9 +1097,6 @@ export default function App() {
           howToSteps={t.seo.howToSteps}
           expanded={legalCopy.expandedEditorial}
         />
-
-        {/* Contextual Affiliate Block (discreet, integrated below editorial content) */}
-        <AffiliateBlock t={t.affiliate} />
           </>
         )}
       </main>
