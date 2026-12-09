@@ -1,21 +1,25 @@
 import {ArrowLeft, ArrowRight, Globe} from 'lucide-react';
 import {useEffect, useMemo, useState} from 'react';
-import {AdSlot} from './components/AdSlot';
 import {AffiliateBlock} from './components/AffiliateBlock';
+import {ConsentBanner} from './components/ConsentBanner';
 import {DocumentChecklist} from './components/DocumentChecklist';
 import {EditorialSeoSection} from './components/EditorialSeoSection';
+import {LegalPageView} from './components/LegalPageView';
 import {LiveResultsPanel} from './components/LiveResultsPanel';
 import {PrintableSummary} from './components/PrintableSummary';
 import {PropertyManager} from './components/PropertyManager';
 import {RentaClaraSvg} from './components/RentaClaraSvg';
 import {CHECKLIST_ITEMS, getTranslation, LANG_OPTIONS} from './i18n';
+import {getLegalCopy} from './i18n/legal';
 import {
   applySeoMetadata,
+  CANONICAL_ORIGIN,
   detectInitialLang,
+  detectInitialPage,
   isRtlLang,
   persistLangPreference,
 } from './seo';
-import type {ChecklistState, LangCode, PresetKey, SimulationInput} from './types';
+import type {ChecklistState, LangCode, PageId, PresetKey, SimulationInput} from './types';
 import {getPresetSimulation, simulateIrpf} from './utils/irpfCalculator';
 import {
   decodeStateFromHash,
@@ -60,26 +64,77 @@ export default function App() {
   const initial = useMemo(() => getInitialBootstrap(), []);
 
   const [lang, setLang] = useState<LangCode>(initial.lang);
+  const [activePage, setActivePage] = useState<PageId>(() => detectInitialPage());
   const [activeStep, setActiveStep] = useState<number>(initial.activeStep);
   const [simulation, setSimulation] = useState<SimulationInput>(initial.simulation);
   const [checklist, setChecklist] = useState<ChecklistState>(initial.checklist);
   const [notes, setNotes] = useState<string>(initial.notes);
+  const [cookieModalOpen, setCookieModalOpen] = useState<boolean>(false);
 
   const t = getTranslation(lang);
+  const legalCopy = getLegalCopy(lang);
   const rtl = isRtlLang(lang);
+
+  useEffect(() => {
+    const onPopState = () => {
+      setActivePage(detectInitialPage());
+      setLang(detectInitialLang());
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const buildRelativeUrl = (nextLang: LangCode, nextPage: PageId): string => {
+    const params = new URLSearchParams();
+    if (nextLang !== 'es') params.set('lang', nextLang);
+    if (nextPage !== 'home') params.set('page', nextPage);
+    const qs = params.toString();
+    return qs ? `/?${qs}` : '/';
+  };
+
+  const navigateToPage = (nextPage: PageId) => {
+    setActivePage(nextPage);
+    const targetUrl = buildRelativeUrl(lang, nextPage);
+    window.history.pushState({}, '', targetUrl);
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  };
+
+  const handleLangChange = (nextLang: LangCode) => {
+    setLang(nextLang);
+    const targetUrl = buildRelativeUrl(nextLang, activePage);
+    window.history.replaceState({}, '', `${targetUrl}${window.location.hash || ''}`);
+  };
 
   // Sync SEO canonical, hreflang, meta tags, RTL dir, and JSON-LD
   useEffect(() => {
     persistLangPreference(lang);
+    const pageTitleMap: Record<PageId, string> = {
+      home: t.seo.title,
+      about: `${legalCopy.about.title} — RentaClara`,
+      legal: `${legalCopy.legal.title} — RentaClara`,
+      privacy: `${legalCopy.privacy.title} — RentaClara`,
+      cookies: `${legalCopy.cookies.title} — RentaClara`,
+      contact: `${legalCopy.contact.title} — RentaClara`,
+    };
+    const pageDescMap: Record<PageId, string> = {
+      home: t.seo.description,
+      about: legalCopy.about.subtitle,
+      legal: legalCopy.legal.subtitle,
+      privacy: legalCopy.privacy.subtitle,
+      cookies: legalCopy.cookies.subtitle,
+      contact: legalCopy.contact.subtitle,
+    };
+
     applySeoMetadata(lang, {
-      title: t.seo.title,
-      description: t.seo.description,
+      title: pageTitleMap[activePage],
+      description: pageDescMap[activePage],
       appName: 'RentaClara',
       howToName: t.seo.howToName,
       howToSteps: t.seo.howToSteps,
       faqs: t.seo.faqs,
+      page: activePage,
     });
-  }, [lang, t]);
+  }, [lang, activePage, t, legalCopy]);
 
   // Persist to localStorage (including propertyList)
   useEffect(() => {
@@ -101,11 +156,9 @@ export default function App() {
   );
 
   const shareUrl = useMemo(() => {
-    if (typeof window === 'undefined') return '';
     const hash = encodeStateToHash({lang, simulation, checklist, notes});
-    const base = `${window.location.origin}${window.location.pathname}`;
     const langQuery = lang === 'es' ? '' : `?lang=${lang}`;
-    return `${base}${langQuery}${hash}`;
+    return `${CANONICAL_ORIGIN}/${langQuery}${hash}`;
   }, [lang, simulation, checklist, notes]);
 
   const updateField = <K extends keyof SimulationInput>(
@@ -154,13 +207,30 @@ export default function App() {
   const PrevIcon = rtl ? ArrowRight : ArrowLeft;
   const NextIcon = rtl ? ArrowLeft : ArrowRight;
 
+  const jumpToHomeAnchor = (step: number, anchorId?: string) => {
+    if (activePage !== 'home') {
+      setActivePage('home');
+      window.history.pushState({}, '', buildRelativeUrl(lang, 'home'));
+    }
+    setActiveStep(step);
+    if (anchorId) {
+      setTimeout(() => {
+        document.getElementById(anchorId)?.scrollIntoView({behavior: 'smooth', block: 'start'});
+      }, 40);
+    }
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900">
       {/* Top Bar Contract: Brand wordmark — Nav links — Language selector */}
       <header className="print:hidden bg-white border-b border-slate-200">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
           <a
-            href="#simulador"
+            href={buildRelativeUrl(lang, 'home')}
+            onClick={(e) => {
+              e.preventDefault();
+              navigateToPage('home');
+            }}
             className="text-xl font-bold tracking-tight text-[#1E40AF] whitespace-nowrap shrink-0"
           >
             RentaClara
@@ -171,38 +241,54 @@ export default function App() {
             className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600"
           >
             <a
-              href="#simulador"
-              onClick={() => setActiveStep(1)}
+              href={buildRelativeUrl(lang, 'home')}
+              onClick={(e) => {
+                e.preventDefault();
+                jumpToHomeAnchor(1, 'simulador');
+              }}
               className="hover:text-[#1E40AF] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
               {t.nav.simulator}
             </a>
             <a
-              href="#simulador"
-              onClick={() => setActiveStep(3)}
+              href={buildRelativeUrl(lang, 'home')}
+              onClick={(e) => {
+                e.preventDefault();
+                jumpToHomeAnchor(3, 'simulador');
+              }}
               className="hover:text-[#1E40AF] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
               {t.nav.properties}
             </a>
             <a
-              href="#simulador"
-              onClick={() => jumpToStep(6, 'checklist-documental')}
+              href={buildRelativeUrl(lang, 'home')}
+              onClick={(e) => {
+                e.preventDefault();
+                jumpToHomeAnchor(6, 'checklist-documental');
+              }}
               className="hover:text-[#1E40AF] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
               {t.nav.checklist}
             </a>
             <a
-              href="#simulador"
-              onClick={() => jumpToStep(6, 'resumen-documento')}
+              href={buildRelativeUrl(lang, 'home')}
+              onClick={(e) => {
+                e.preventDefault();
+                jumpToHomeAnchor(6, 'resumen-documento');
+              }}
               className="hover:text-[#1E40AF] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
               {t.nav.summary}
             </a>
             <a
-              href="#guia-irpf"
+              href={buildRelativeUrl(lang, 'about')}
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToPage('about');
+              }}
               className="hover:text-[#1E40AF] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
-              {t.nav.guide}
+              {legalCopy.nav.about}
             </a>
           </nav>
 
@@ -214,7 +300,7 @@ export default function App() {
             <select
               id="lang-selector"
               value={lang}
-              onChange={(e) => setLang(e.target.value as LangCode)}
+              onChange={(e) => handleLangChange(e.target.value as LangCode)}
               className="max-w-[200px] sm:max-w-none px-3 py-1.5 text-xs sm:text-sm font-medium bg-slate-50 border border-slate-300 rounded-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#1E40AF] cursor-pointer"
             >
               {LANG_OPTIONS.map((opt) => (
@@ -228,7 +314,17 @@ export default function App() {
       </header>
 
       <main className="flex-1 max-w-[1240px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
-        {/* Hero & Quick Presets */}
+        {activePage !== 'home' ? (
+          <LegalPageView
+            page={activePage}
+            copy={legalCopy}
+            isRtl={rtl}
+            onBackHome={() => navigateToPage('home')}
+            onOpenCookieSettings={() => setCookieModalOpen(true)}
+          />
+        ) : (
+          <>
+            {/* Hero & Quick Presets */}
         <section id="simulador" className="print:hidden space-y-4">
           <div className="max-w-4xl space-y-2">
             <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-slate-900 balance-headline">
@@ -995,25 +1091,99 @@ export default function App() {
         {/* Static SVG Workflow Diagram */}
         <RentaClaraSvg t={t.svgDiagram} isRtl={rtl} />
 
-        {/* AdSense Slot 1 (between tool and editorial SEO) */}
-        <AdSlot slotId="1122334455" label={t.adLabel} variant="horizontal" />
+        {/* Editorial SEO Guide, Step-by-step, Examples & Visible FAQ */}
+        <EditorialSeoSection
+          t={t.editorial}
+          faqs={t.seo.faqs}
+          howToSteps={t.seo.howToSteps}
+          expanded={legalCopy.expandedEditorial}
+        />
 
-        {/* Contextual Affiliate Block */}
+        {/* Contextual Affiliate Block (discreet, integrated below editorial content) */}
         <AffiliateBlock t={t.affiliate} />
-
-        {/* Editorial SEO Guide & FAQ */}
-        <EditorialSeoSection t={t.editorial} faqs={t.seo.faqs} />
-
-        {/* AdSense Slot 2 (bottom) */}
-        <AdSlot slotId="6677889900" label={t.adLabel} variant="bottom" />
+          </>
+        )}
       </main>
 
-      <footer className="print:hidden border-t border-slate-200 bg-white">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-          <span>{t.footer.copyright}</span>
-          <span>{t.footer.privacyNote}</span>
+      <footer className="print:hidden border-t border-slate-200 bg-white pb-16 sm:pb-0">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-6 space-y-4">
+          <nav
+            aria-label="Enlaces legales y de confianza"
+            className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-medium text-slate-700"
+          >
+            <a
+              href={buildRelativeUrl(lang, 'about')}
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToPage('about');
+              }}
+              className="hover:text-[#1E40AF] hover:underline underline-offset-4 whitespace-nowrap"
+            >
+              {legalCopy.nav.about}
+            </a>
+            <a
+              href={buildRelativeUrl(lang, 'legal')}
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToPage('legal');
+              }}
+              className="hover:text-[#1E40AF] hover:underline underline-offset-4 whitespace-nowrap"
+            >
+              {legalCopy.nav.legal}
+            </a>
+            <a
+              href={buildRelativeUrl(lang, 'privacy')}
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToPage('privacy');
+              }}
+              className="hover:text-[#1E40AF] hover:underline underline-offset-4 whitespace-nowrap"
+            >
+              {legalCopy.nav.privacy}
+            </a>
+            <a
+              href={buildRelativeUrl(lang, 'cookies')}
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToPage('cookies');
+              }}
+              className="hover:text-[#1E40AF] hover:underline underline-offset-4 whitespace-nowrap"
+            >
+              {legalCopy.nav.cookies}
+            </a>
+            <a
+              href={buildRelativeUrl(lang, 'contact')}
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToPage('contact');
+              }}
+              className="hover:text-[#1E40AF] hover:underline underline-offset-4 whitespace-nowrap"
+            >
+              {legalCopy.nav.contact}
+            </a>
+            <button
+              type="button"
+              onClick={() => setCookieModalOpen(true)}
+              className="text-slate-600 hover:text-[#1E40AF] hover:underline underline-offset-4 whitespace-nowrap cursor-pointer"
+            >
+              {legalCopy.nav.cookieSettings}
+            </button>
+          </nav>
+
+          <div className="pt-3 border-t border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-slate-500">
+            <span>{t.footer.copyright} · Bastelar Digital (contacto@bastelar.com)</span>
+            <span>{t.footer.privacyNote}</span>
+          </div>
         </div>
       </footer>
+
+      <ConsentBanner
+        copy={legalCopy}
+        lang={lang}
+        isOpenForce={cookieModalOpen}
+        onCloseForce={() => setCookieModalOpen(false)}
+        onNavigatePage={navigateToPage}
+      />
     </div>
   );
 }

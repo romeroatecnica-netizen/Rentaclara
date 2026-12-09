@@ -1,4 +1,4 @@
-import type {LangCode} from './types';
+import type {LangCode, PageId} from './types';
 
 export const CANONICAL_ORIGIN = 'https://rentaclara.bastelar.com';
 
@@ -12,14 +12,40 @@ export const SUPPORTED_LANGS: readonly LangCode[] = [
   'fr',
 ] as const;
 
+export const SUPPORTED_PAGES: readonly PageId[] = [
+  'home',
+  'privacy',
+  'cookies',
+  'legal',
+  'contact',
+  'about',
+] as const;
+
 export const RTL_LANGS: readonly LangCode[] = ['ar', 'ary'] as const;
 
 export function isRtlLang(lang: LangCode): boolean {
   return RTL_LANGS.includes(lang);
 }
 
-export function getCanonicalUrl(lang: LangCode): string {
-  return lang === 'es' ? `${CANONICAL_ORIGIN}/` : `${CANONICAL_ORIGIN}/?lang=${lang}`;
+export function getCanonicalUrl(lang: LangCode, page: PageId = 'home'): string {
+  const params = new URLSearchParams();
+  if (lang !== 'es') {
+    params.set('lang', lang);
+  }
+  if (page !== 'home') {
+    params.set('page', page);
+  }
+  const qs = params.toString();
+  return qs ? `${CANONICAL_ORIGIN}/?${qs}` : `${CANONICAL_ORIGIN}/`;
+}
+
+export function detectInitialPage(): PageId {
+  if (typeof window === 'undefined') return 'home';
+  const raw = new URLSearchParams(window.location.search).get('page')?.toLowerCase();
+  if (raw && (SUPPORTED_PAGES as readonly string[]).includes(raw)) {
+    return raw as PageId;
+  }
+  return 'home';
 }
 
 const LANG_STORAGE_KEY = 'rentaclara_lang_v1';
@@ -72,6 +98,7 @@ export interface SeoMetadataPayload {
   howToName: string;
   howToSteps: {name: string; text: string}[];
   faqs: {question: string; answer: string}[];
+  page?: PageId;
 }
 
 function upsertMetaTag(attr: 'name' | 'property', key: string, content: string): void {
@@ -103,7 +130,8 @@ function upsertLinkTag(rel: string, href: string, hreflang?: string): void {
 export function applySeoMetadata(lang: LangCode, payload: SeoMetadataPayload): void {
   if (typeof document === 'undefined') return;
 
-  const canonicalUrl = getCanonicalUrl(lang);
+  const page = payload.page ?? 'home';
+  const canonicalUrl = getCanonicalUrl(lang, page);
 
   document.documentElement.lang = lang;
   document.documentElement.dir = isRtlLang(lang) ? 'rtl' : 'ltr';
@@ -118,9 +146,9 @@ export function applySeoMetadata(lang: LangCode, payload: SeoMetadataPayload): v
 
   upsertLinkTag('canonical', canonicalUrl);
   for (const code of SUPPORTED_LANGS) {
-    upsertLinkTag('alternate', getCanonicalUrl(code), code);
+    upsertLinkTag('alternate', getCanonicalUrl(code, page), code);
   }
-  upsertLinkTag('alternate', `${CANONICAL_ORIGIN}/`, 'x-default');
+  upsertLinkTag('alternate', getCanonicalUrl('es', page), 'x-default');
 
   const jsonLd = {
     '@context': 'https://schema.org',

@@ -1,5 +1,7 @@
 export type LangCode = 'es' | 'en' | 'ar' | 'ary' | 'ro' | 'zh' | 'fr';
 
+export type PageId = 'home' | 'privacy' | 'cookies' | 'legal' | 'contact' | 'about';
+
 export type FilingMode = 'individual' | 'joint';
 
 export type PropertyUseType =

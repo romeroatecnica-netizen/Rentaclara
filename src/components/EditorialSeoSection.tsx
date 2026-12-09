@@ -1,23 +1,28 @@
-import {ChevronDown} from 'lucide-react';
-import {useState} from 'react';
 import type {TranslationBundle} from '../i18n';
+import type {LegalPagesCopy} from '../i18n/legal';
 
 interface EditorialSeoSectionProps {
   t: TranslationBundle['editorial'];
   faqs: TranslationBundle['seo']['faqs'];
+  howToSteps: TranslationBundle['seo']['howToSteps'];
+  expanded: LegalPagesCopy['expandedEditorial'];
 }
 
-export function EditorialSeoSection({t, faqs}: EditorialSeoSectionProps) {
-  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
-
+export function EditorialSeoSection({
+  t,
+  faqs,
+  howToSteps,
+  expanded,
+}: EditorialSeoSectionProps) {
   return (
     <section
       id="guia-irpf"
       aria-labelledby="editorial-heading"
       className="print:hidden space-y-8"
     >
-      <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8">
-        <div className="max-w-3xl mb-6">
+      {/* Main Editorial Guide (all visible in initial DOM, ~500+ words with H2/H3) */}
+      <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-8">
+        <div className="max-w-3xl">
           <h2 id="editorial-heading" className="text-2xl font-bold text-slate-900 balance-headline">
             {t.title}
           </h2>
@@ -35,38 +40,64 @@ export function EditorialSeoSection({t, faqs}: EditorialSeoSectionProps) {
             </article>
           ))}
         </div>
+
+        {/* Step-by-step usage guide */}
+        <div className="pt-6 border-t border-slate-200 space-y-4">
+          <div className="max-w-3xl">
+            <h2 className="text-xl font-bold text-slate-900">{expanded.stepGuideTitle}</h2>
+            <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
+              {expanded.stepGuideIntro}
+            </p>
+          </div>
+          <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {howToSteps.map((step, idx) => (
+              <li
+                key={step.name}
+                className="rounded-lg border border-slate-200 bg-slate-50/60 p-4 space-y-1.5"
+              >
+                <h3 className="text-sm font-semibold text-slate-900">
+                  {idx + 1}. {step.name}
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        {/* Practical worked examples */}
+        <div className="pt-6 border-t border-slate-200 space-y-4">
+          <h2 className="text-xl font-bold text-slate-900">{expanded.examplesTitle}</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {expanded.examples.map((ex) => (
+              <article
+                key={ex.title}
+                className="rounded-lg border border-slate-200 bg-white p-4 space-y-2"
+              >
+                <h3 className="text-sm font-semibold text-[#1E40AF]">{ex.title}</h3>
+                <p className="text-xs text-slate-700 leading-relaxed">{ex.scenario}</p>
+                <p className="text-xs text-slate-600 leading-relaxed pt-2 border-t border-slate-100">
+                  {ex.takeaway}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
       </div>
 
-      {/* Interactive FAQ */}
+      {/* Visible FAQ in initial DOM (open by default via <details open> for full indexability) */}
       <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8">
         <h2 className="text-xl font-bold text-slate-900 mb-4">{t.faqTitle}</h2>
         <div className="divide-y divide-slate-200">
-          {faqs.map((item, idx) => {
-            const isOpen = openFaqIndex === idx;
-            return (
-              <div key={item.question} className="py-3.5">
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                  className="w-full flex items-center justify-between gap-4 text-start py-1 text-sm sm:text-base font-semibold text-slate-900 hover:text-[#1E40AF] transition-colors cursor-pointer"
-                >
-                  <span>{item.question}</span>
-                  <ChevronDown
-                    className={`w-4 h-4 shrink-0 text-slate-500 transition-transform duration-150 ${
-                      isOpen ? 'rotate-180 text-[#1E40AF]' : ''
-                    }`}
-                    aria-hidden="true"
-                  />
-                </button>
-                {isOpen && (
-                  <p className="mt-2 text-sm text-slate-600 leading-relaxed max-w-3xl">
-                    {item.answer}
-                  </p>
-                )}
-              </div>
-            );
-          })}
+          {faqs.map((item) => (
+            <details key={item.question} open className="group py-3.5">
+              <summary className="list-none flex items-center justify-between gap-4 py-1 text-sm sm:text-base font-semibold text-slate-900 hover:text-[#1E40AF] cursor-pointer">
+                <span>{item.question}</span>
+              </summary>
+              <p className="mt-2 text-sm text-slate-600 leading-relaxed max-w-3xl">
+                {item.answer}
+              </p>
+            </details>
+          ))}
         </div>
       </div>
 
