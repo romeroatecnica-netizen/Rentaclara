@@ -119,7 +119,7 @@ const ES_LEGAL: LegalPagesCopy = {
       'Proyecto editorial y de herramientas prácticas orientativas para entender y preparar trámites fiscales en España sin exponer datos sensibles.',
     paragraphs: [
       'Bastelar Digital (bastelar.com) es una iniciativa independiente radicada en Madrid (España) especializada en calculadoras educativas, simuladores orientativos y guías prácticas en varios idiomas pensadas para resolver dudas cotidianas de residentes, trabajadores por cuenta ajena, autónomos y pequeños propietarios.',
-      'RentaClara (rentaclara.bastelar.com) nace con un objetivo concreto: ofrecer un entorno claro y sin fricciones donde cualquier contribuyente pueda simular de manera orientativa su declaración de la Renta (IRPF), ordenar sus gastos deducibles de alquiler o actividad económica, revisar un checklist documental completo y generar un resumen limpio en PDF antes de acudir al borrador oficial de la Agencia Tributaria o a su asesor fiscal.',
+      'RentaClara (bastelar.com/es/rentaclara/) nace con un objetivo concreto: ofrecer un entorno claro y sin fricciones donde cualquier contribuyente pueda simular de manera orientativa su declaración de la Renta (IRPF), ordenar sus gastos deducibles de alquiler o actividad económica, revisar un checklist documental completo y generar un resumen limpio en PDF antes de acudir al borrador oficial de la Agencia Tributaria o a su asesor fiscal.',
       'Toda la herramienta está diseñada bajo principios de privacidad por defecto: funciona 100 % en el navegador del usuario, no solicita DNI/NIF, IBAN ni claves de acceso, y traduce su interfaz a siete idiomas habituales en España (español, inglés, árabe, darija marroquí, rumano, chino y francés) para facilitar la comprensión de conceptos fiscales complejos.',
     ],
     editorialCriteriaTitle: 'Cómo elaboramos y verificamos los contenidos',
@@ -136,14 +136,14 @@ const ES_LEGAL: LegalPagesCopy = {
     identityRows: [
       {label: 'Titular / Proyecto', value: 'Bastelar Digital (proyecto editorial independiente bastelar.com)'},
       {label: 'Ubicación / Domicilio', value: 'Madrid, España (Unión Europea)'},
-      {label: 'Dominio del servicio', value: 'https://rentaclara.bastelar.com'},
+      {label: 'URL del servicio', value: 'https://bastelar.com/es/rentaclara/'},
       {label: 'Correo electrónico de contacto', value: 'contacto@bastelar.com'},
       {label: 'Finalidad del sitio', value: 'Simulador orientativo educativo, checklist documental y guía informativa sobre IRPF'},
     ],
     sections: [
       {
         heading: '1. Objeto y alcance informativo',
-        body: 'El acceso y uso de rentaclara.bastelar.com es gratuito y tiene fines exclusivamente informativos y educativos. RentaClara no tiene vinculación con la Agencia Estatal de Administración Tributaria (AEAT), no presenta declaraciones oficiales y no presta asesoramiento fiscal, contable o jurídico personalizado.',
+        body: 'El acceso y uso de https://bastelar.com/es/rentaclara/ es gratuito y tiene fines exclusivamente informativos y educativos. RentaClara no tiene vinculación con la Agencia Estatal de Administración Tributaria (AEAT), no presenta declaraciones oficiales y no presta asesoramiento fiscal, contable o jurídico personalizado.',
       },
       {
         heading: '2. Responsabilidad sobre los cálculos',
@@ -163,7 +163,7 @@ const ES_LEGAL: LegalPagesCopy = {
     sections: [
       {
         heading: '1. Responsable del tratamiento',
-        body: 'El responsable editorial de rentaclara.bastelar.com es Bastelar Digital (Madrid, España), con correo de contacto contacto@bastelar.com.',
+        body: 'El responsable editorial de https://bastelar.com/es/rentaclara/ es Bastelar Digital (Madrid, España), con correo de contacto contacto@bastelar.com.',
       },
       {
         heading: '2. Simulación 100 % local y ausencia de datos sensibles',
@@ -304,7 +304,7 @@ const EN_LEGAL: LegalPagesCopy = {
       'Independent educational web tools built to help residents and taxpayers in Spain understand and prepare IRPF tax paperwork safely.',
     paragraphs: [
       'Bastelar Digital (bastelar.com) is an independent software and editorial initiative based in Madrid, Spain, creating multilingual educational calculators, orientative simulators, and practical guides for employees, freelancers (autónomos), and landlords.',
-      'RentaClara (rentaclara.bastelar.com) was designed with one clear goal: helping taxpayers estimate their annual Spanish Renta (IRPF) return, organize deductible rental and business expenses, check off supporting documents, and export a clean printable PDF summary before reviewing their official draft in Renta WEB.',
+      'RentaClara (bastelar.com/es/rentaclara/) was designed with one clear goal: helping taxpayers estimate their annual Spanish Renta (IRPF) return, organize deductible rental and business expenses, check off supporting documents, and export a clean printable PDF summary before reviewing their official draft in Renta WEB.',
       'Built on privacy-by-design principles, RentaClara runs 100% client-side in your browser, never asks for DNI/NIE/NIF, IBAN, or AEAT credentials, and supports seven common languages across Spain (Spanish, English, Arabic, Moroccan Darija, Romanian, Chinese, and French).',
     ],
     editorialCriteriaTitle: 'How we select and verify content',
@@ -320,7 +320,7 @@ const EN_LEGAL: LegalPagesCopy = {
     identityRows: [
       {label: 'Publisher / Project', value: 'Bastelar Digital (independent editorial project bastelar.com)'},
       {label: 'Location', value: 'Madrid, Spain (European Union)'},
-      {label: 'Domain', value: 'https://rentaclara.bastelar.com'},
+      {label: 'Service URL', value: 'https://bastelar.com/es/rentaclara/'},
       {label: 'Contact email', value: 'contacto@bastelar.com'},
       {label: 'Purpose', value: 'Educational orientative IRPF simulator, document checklist, and guide'},
     ],
@@ -346,7 +346,7 @@ const EN_LEGAL: LegalPagesCopy = {
     sections: [
       {
         heading: '1. Data Controller',
-        body: 'The publisher responsible for rentaclara.bastelar.com is Bastelar Digital (Madrid, Spain), reachable at contacto@bastelar.com.',
+        body: 'The publisher responsible for https://bastelar.com/es/rentaclara/ is Bastelar Digital (Madrid, Spain), reachable at contacto@bastelar.com.',
       },
       {
         heading: '2. 100% Client-Side Processing',

@@ -1,6 +1,6 @@
 import type {LangCode, PageId} from './types';
 
-export const CANONICAL_ORIGIN = 'https://rentaclara.bastelar.com';
+export const CANONICAL_URL = 'https://bastelar.com/es/rentaclara/';
 
 export const SUPPORTED_LANGS: readonly LangCode[] = [
   'es',
@@ -36,7 +36,7 @@ export function getCanonicalUrl(lang: LangCode, page: PageId = 'home'): string {
     params.set('page', page);
   }
   const qs = params.toString();
-  return qs ? `${CANONICAL_ORIGIN}/?${qs}` : `${CANONICAL_ORIGIN}/`;
+  return qs ? `${CANONICAL_URL}?${qs}` : CANONICAL_URL;
 }
 
 export function detectInitialPage(): PageId {
@@ -155,9 +155,10 @@ export function applySeoMetadata(lang: LangCode, payload: SeoMetadataPayload): v
     '@graph': [
       {
         '@type': 'WebApplication',
-        '@id': `${CANONICAL_ORIGIN}/#webapp`,
+        '@id': `${CANONICAL_URL}#webapp`,
         name: payload.appName,
         url: canonicalUrl,
+        mainEntityOfPage: canonicalUrl,
         inLanguage: lang,
         applicationCategory: 'FinanceApplication',
         operatingSystem: 'All',
@@ -172,8 +173,9 @@ export function applySeoMetadata(lang: LangCode, payload: SeoMetadataPayload): v
       },
       {
         '@type': 'HowTo',
-        '@id': `${CANONICAL_ORIGIN}/#howto`,
+        '@id': `${CANONICAL_URL}#howto`,
         name: payload.howToName,
+        mainEntityOfPage: canonicalUrl,
         inLanguage: lang,
         step: payload.howToSteps.map((step, idx) => ({
           '@type': 'HowToStep',
@@ -185,7 +187,8 @@ export function applySeoMetadata(lang: LangCode, payload: SeoMetadataPayload): v
       },
       {
         '@type': 'FAQPage',
-        '@id': `${CANONICAL_ORIGIN}/#faq`,
+        '@id': `${CANONICAL_URL}#faq`,
+        mainEntityOfPage: canonicalUrl,
         inLanguage: lang,
         mainEntity: payload.faqs.map((faq) => ({
           '@type': 'Question',

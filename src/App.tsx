@@ -12,7 +12,7 @@ import {CHECKLIST_ITEMS, getTranslation, LANG_OPTIONS} from './i18n';
 import {getLegalCopy} from './i18n/legal';
 import {
   applySeoMetadata,
-  CANONICAL_ORIGIN,
+  CANONICAL_URL,
   detectInitialLang,
   detectInitialPage,
   isRtlLang,
@@ -88,7 +88,7 @@ export default function App() {
     if (nextLang !== 'es') params.set('lang', nextLang);
     if (nextPage !== 'home') params.set('page', nextPage);
     const qs = params.toString();
-    return qs ? `/?${qs}` : '/';
+    return qs ? `./?${qs}` : './';
   };
 
   const navigateToPage = (nextPage: PageId) => {
@@ -157,7 +157,7 @@ export default function App() {
   const shareUrl = useMemo(() => {
     const hash = encodeStateToHash({lang, simulation, checklist, notes});
     const langQuery = lang === 'es' ? '' : `?lang=${lang}`;
-    return `${CANONICAL_ORIGIN}/${langQuery}${hash}`;
+    return `${CANONICAL_URL}${langQuery}${hash}`;
   }, [lang, simulation, checklist, notes]);
 
   const updateField = <K extends keyof SimulationInput>(

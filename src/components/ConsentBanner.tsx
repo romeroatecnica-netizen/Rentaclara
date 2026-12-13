@@ -98,7 +98,7 @@ export function ConsentBanner({
     if (lang !== 'es') params.set('lang', lang);
     if (page !== 'home') params.set('page', page);
     const qs = params.toString();
-    return qs ? `/?${qs}` : '/';
+    return qs ? `./?${qs}` : './';
   };
 
   return (
